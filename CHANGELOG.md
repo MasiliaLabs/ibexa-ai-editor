@@ -4,6 +4,9 @@ All notable changes to `masilia/ibexa-ai-editor` are documented here. The format
 
 ## [Unreleased]
 
+### Changed
+- **Breaking:** requires `masilia/ibexa-ai` `^3.0` (it was `^2.0 || ^3.0`): the lower bound was not tested, and a `--prefer-lowest` run is now part of the CI.
+
 ## [0.3.0] - 2026-11-26
 
 ### Changed
