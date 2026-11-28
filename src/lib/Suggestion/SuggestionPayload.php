@@ -51,7 +51,8 @@ final readonly class SuggestionPayload
             throw new InvalidSuggestionRequestException('Missing required fields: fieldType, prompt');
         }
 
-        $actionId = self::string($data, 'action') ?: null;
+        $action = self::string($data, 'action');
+        $actionId = $action !== '' ? $action : null;
         $sourceLanguage = self::string($data, 'sourceLanguage');
         $isTranslation = $sourceLanguage !== '';
 
@@ -64,7 +65,7 @@ final readonly class SuggestionPayload
             prompt: $prompt,
             currentValue: self::string($data, 'currentValue'),
             fieldName: self::string($data, 'fieldName'),
-            language: self::string($data, 'language') ?: 'en',
+            language: self::string($data, 'language') !== '' ? self::string($data, 'language') : 'en',
             contentId: is_numeric($data['contentId'] ?? null) ? (int) $data['contentId'] : 0,
             contentTitle: self::string($data, 'contentTitle'),
             contentType: self::string($data, 'contentType'),

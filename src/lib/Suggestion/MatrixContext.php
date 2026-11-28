@@ -10,7 +10,7 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 final readonly class MatrixContext
 {
     /**
-     * @param array<string, string> $headers column identifier => display name
+     * @param array<array-key, string> $headers column identifier => display name
      */
     public function __construct(
         public array $headers,

@@ -8,6 +8,7 @@ use Generator;
 use Masilia\IbexaAiEditor\Llm\TextGenerator;
 use Masilia\Contracts\IbexaAi\Observability\RequestLog;
 use Masilia\Contracts\IbexaAi\Observability\RequestLogger;
+use NeuronAI\Chat\Messages\AssistantMessage;
 use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
 use NeuronAI\Chat\Messages\UserMessage;
 use NeuronAI\Providers\AIProviderInterface;
@@ -77,16 +78,13 @@ final readonly class NeuronTextGenerator implements TextGenerator
             throw $e;
         }
 
-        if ($response instanceof ProviderResponse) {
-            $this->logSuccess($start, $response);
-        } else {
-            $this->logSuccess($start, null);
-        }
+        $this->logSuccess($start, $response);
     }
 
     private function logSuccess(int $start, ?ProviderResponse $response): void
     {
-        $usage = $response?->message()->getUsage();
+        $message = $response?->message();
+        $usage = $message?->getUsage();
 
         $this->logger?->log(new RequestLog(
             providerIdentifier: $this->providerIdentifier,
@@ -96,7 +94,7 @@ final readonly class NeuronTextGenerator implements TextGenerator
             latencyMs: $this->elapsedMs($start),
             tokensIn: $usage?->inputTokens,
             tokensOut: $usage?->outputTokens,
-            finishReason: $response?->message()->stopReason(),
+            finishReason: $message instanceof AssistantMessage ? $message->stopReason() : null,
         ));
     }
 

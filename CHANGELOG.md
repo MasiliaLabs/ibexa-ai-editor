@@ -5,7 +5,13 @@ All notable changes to `masilia/ibexa-ai-editor` are documented here. The format
 ## [Unreleased]
 
 ### Changed
+- PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency), with no baseline.
 - **Breaking:** requires `masilia/ibexa-ai` `^3.0` (it was `^2.0 || ^3.0`): the lower bound was not tested, and a `--prefer-lowest` run is now part of the CI.
+
+### Fixed
+- The finish reason of a request is read only from an assistant message (`stopReason()` is a method of `AssistantMessage`, not of the base `Message` that the provider response declares): for any other message it is null, where it used to be an error.
+- The suggestion routes say clearly that no siteaccess matched, instead of failing on a null.
+- `SuggestionRequest` no longer checks at run time that `siblingFields` holds `SiblingField` objects: its type says so, and nothing in the package builds it any other way.
 
 ## [0.3.0] - 2026-11-26
 

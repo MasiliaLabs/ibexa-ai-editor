@@ -158,7 +158,7 @@ final class PromptBuilder
             $columns .= sprintf(
                 "\n  - key: \"%s\" (human label: %s)",
                 PromptText::scrub((string) $columnId),
-                PromptText::scrub((string) $columnName),
+                PromptText::scrub($columnName),
             );
         }
         if ($columns === '') {

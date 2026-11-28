@@ -7,6 +7,7 @@ namespace Masilia\IbexaAiEditor\Ibexa;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
+use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition as FieldDefinitionValue;
 use Masilia\IbexaAiEditor\Suggestion\MatrixContext;
 use Masilia\IbexaAiEditor\Suggestion\PromptText;
 use Masilia\IbexaAiEditor\Suggestion\SiblingField;
@@ -50,7 +51,7 @@ final readonly class ContentContextReader
      */
     public function languageCodes(Content $content): array
     {
-        return $content->getVersionInfo()->getLanguageCodes();
+        return array_values($content->getVersionInfo()->getLanguageCodes());
     }
 
     /**
@@ -151,12 +152,20 @@ final readonly class ContentContextReader
 
             $fullText[] = $text;
             $siblings[] = new SiblingField(
-                label: (string) ($definition->getName() ?: $definition->getIdentifier()),
+                label: $this->labelOf($definition),
                 value: PromptText::truncate($text, PromptText::MAX_SIBLING_CHARS),
             );
         }
 
         return [$siblings, implode("\n", $fullText)];
+    }
+
+    /** What an editor calls the field: its name, or its identifier when it has none. */
+    private function labelOf(FieldDefinitionValue $definition): string
+    {
+        $name = $definition->getName();
+
+        return $name !== null && $name !== '' ? $name : $definition->getIdentifier();
     }
 
     private function matrix(Content $content, ContentType $contentType, string $identifier, string $language): ?MatrixContext

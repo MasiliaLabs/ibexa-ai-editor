@@ -40,11 +40,6 @@ final readonly class SuggestionRequest
         if ($action === SuggestionAction::Translate && ($sourceLanguage === '' || trim($sourceValue) === '')) {
             throw new InvalidSuggestionRequestException('Translation needs a source language and a non-empty source value.');
         }
-        foreach ($siblingFields as $sibling) {
-            if (!$sibling instanceof SiblingField) {
-                throw new InvalidSuggestionRequestException('siblingFields must only contain SiblingField objects.');
-            }
-        }
     }
 
     /**
