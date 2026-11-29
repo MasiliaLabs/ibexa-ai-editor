@@ -84,10 +84,11 @@ final class SuggestionController extends Controller implements CsrfProtectedCont
 
         $defaultLocale = Locale::getDefault();
         $languages = array_map(
-            static fn (string $code): array => [
-                'code' => $code,
-                'name' => Locale::getDisplayName($code, $defaultLocale) ?: $code,
-            ],
+            static function (string $code) use ($defaultLocale): array {
+                $name = Locale::getDisplayName($code, $defaultLocale);
+
+                return ['code' => $code, 'name' => $name !== '' ? $name : $code];
+            },
             $this->contents->languageCodes($content),
         );
 
@@ -100,7 +101,7 @@ final class SuggestionController extends Controller implements CsrfProtectedCont
         try {
             $payload = SuggestionPayload::fromArray($this->decode($request));
             $suggestionRequest = $this->requests->build($payload);
-            $suggestion = (new SuggestionService($this->generators->create($this->siteAccess->getCurrent()->name)))->suggest($suggestionRequest);
+            $suggestion = (new SuggestionService($this->generators->create($this->currentSiteaccess())))->suggest($suggestionRequest);
         } catch (Throwable $e) {
             [$error, $status] = $this->errorFor($e);
 
@@ -121,7 +122,7 @@ final class SuggestionController extends Controller implements CsrfProtectedCont
         try {
             $payload = SuggestionPayload::fromArray($this->decode($request));
             $suggestionRequest = $this->requests->build($payload);
-            $service = new SuggestionService($this->generators->create($this->siteAccess->getCurrent()->name));
+            $service = new SuggestionService($this->generators->create($this->currentSiteaccess()));
             $format = $suggestionRequest->outputFormat()->value;
         } catch (Throwable $e) {
             [$error, $status] = $this->errorFor($e);
@@ -152,6 +153,18 @@ final class SuggestionController extends Controller implements CsrfProtectedCont
      * @return array<string, mixed>
      * @throws InvalidSuggestionRequestException
      */
+    /** The name of the siteaccess that answers the request: the one whose AI settings are used. */
+    private function currentSiteaccess(): string
+    {
+        $siteAccess = $this->siteAccess->getCurrent();
+        if ($siteAccess === null) {
+            throw new \RuntimeException('No siteaccess matched the request.');
+        }
+
+        return $siteAccess->name;
+    }
+
+    /** @return array<string, mixed> */
     private function decode(Request $request): array
     {
         try {

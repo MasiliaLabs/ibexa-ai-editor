@@ -7,7 +7,6 @@ namespace Masilia\IbexaAiEditor\Ibexa;
 use DOMDocument;
 use Ibexa\Contracts\Core\Repository\Values\Content\Field;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\FieldDefinition;
-use Ibexa\Core\FieldType\TextBlock\Value as TextBlockValue;
 use Ibexa\Core\FieldType\TextLine\Value as TextLineValue;
 use Ibexa\FieldTypeMatrix\FieldType\Value as MatrixValue;
 use Masilia\IbexaAiEditor\Suggestion\MatrixContext;
@@ -56,8 +55,8 @@ final class FieldValueReader
 
     private function text(mixed $value): string
     {
-        if ($value instanceof TextLineValue || $value instanceof TextBlockValue) {
-            return trim((string) $value->text);
+        if ($value instanceof TextLineValue) { // the text block extends the text line
+            return trim($value->text);
         }
 
         return '';
@@ -65,8 +64,9 @@ final class FieldValueReader
 
     private function richText(mixed $value): string
     {
-        if (is_object($value) && isset($value->xml) && $value->xml instanceof DOMDocument) {
-            return trim($value->xml->documentElement?->textContent ?? '');
+        $xml = is_object($value) && property_exists($value, 'xml') ? $value->xml : null;
+        if ($xml instanceof DOMDocument) {
+            return trim($xml->textContent);
         }
 
         return '';
