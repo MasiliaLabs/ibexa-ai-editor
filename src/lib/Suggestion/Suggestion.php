@@ -6,6 +6,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 
 /**
  * A cleaned model answer and the format it must be applied with.
+ *
+ * @internal
  */
 final readonly class Suggestion
 {

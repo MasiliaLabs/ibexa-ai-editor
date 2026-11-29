@@ -11,6 +11,8 @@ use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 /**
  * Builds the text generator for the current siteaccess. One instance per request, so the
  * system prompt set on the provider never leaks between requests.
+ *
+ * @internal
  */
 final readonly class TextGeneratorFactory
 {

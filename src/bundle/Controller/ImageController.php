@@ -24,6 +24,8 @@ use Throwable;
  *
  * The prompt is enriched with the content type, title, field description and sibling fields,
  * so the picture matches the item it illustrates.
+ *
+ * @internal
  */
 final class ImageController extends Controller implements CsrfProtectedController
 {

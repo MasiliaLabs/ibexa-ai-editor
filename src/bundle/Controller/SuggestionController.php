@@ -36,6 +36,8 @@ use Throwable;
  *
  * Request and response shapes match the current admin front, so it keeps
  * working while the Ibexa 5 front is being updated.
+ *
+ * @internal
  */
 final class SuggestionController extends Controller implements CsrfProtectedController
 {

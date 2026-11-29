@@ -7,6 +7,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 /**
  * Quick actions offered in the editor. Each non-custom action carries the
  * instruction sent to the model; translation has its own prompt builder.
+ *
+ * @internal
  */
 enum SuggestionAction: string
 {

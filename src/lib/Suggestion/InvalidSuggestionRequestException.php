@@ -6,6 +6,7 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 
 use InvalidArgumentException;
 
+/** @internal */
 class InvalidSuggestionRequestException extends InvalidArgumentException
 {
 }

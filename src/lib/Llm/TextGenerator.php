@@ -7,6 +7,8 @@ namespace Masilia\IbexaAiEditor\Llm;
 /**
  * Port between the suggestion logic and a concrete LLM. The Neuron adapter
  * implements it in the bundle layer; tests use an in-memory fake.
+ *
+ * @internal
  */
 interface TextGenerator
 {

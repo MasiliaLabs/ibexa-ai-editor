@@ -9,6 +9,8 @@ use Masilia\IbexaAiEditor\Suggestion\SiblingField;
 
 /**
  * What the suggestion needs to know about the content item being edited.
+ *
+ * @internal
  */
 final readonly class ContentContext
 {

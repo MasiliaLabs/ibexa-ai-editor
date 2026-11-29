@@ -21,6 +21,8 @@ use Throwable;
  *
  * One instance wraps one provider built for one request, so setting the system prompt on it
  * does not leak into other requests.
+ *
+ * @internal
  */
 final readonly class NeuronTextGenerator implements TextGenerator
 {

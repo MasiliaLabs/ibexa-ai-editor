@@ -7,6 +7,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 /**
  * Everything the prompt builder needs, already extracted from Ibexa by the
  * bundle layer. Language values are the codes used by the content (e.g. "fre-FR").
+ *
+ * @internal
  */
 final readonly class SuggestionRequest
 {

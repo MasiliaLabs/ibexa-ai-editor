@@ -15,6 +15,8 @@ use Masilia\IbexaAiEditor\Suggestion\MatrixContext;
  * Reads the editor-facing text of a field value, for sibling context and
  * translation sources. Field types it does not know return an empty string,
  * so they are skipped rather than sent to the model.
+ *
+ * @internal
  */
 final class FieldValueReader
 {

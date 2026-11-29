@@ -11,6 +11,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  * Ibexa 5 vendor; `novaseometas` is the Novactive SEO field type). The legacy
  * `ez*` identifiers used by masilia/ai-assistant are accepted as aliases so the
  * current admin front keeps working during the migration.
+ *
+ * @internal
  */
 enum SupportedField: string
 {

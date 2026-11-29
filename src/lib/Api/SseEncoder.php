@@ -15,6 +15,8 @@ use Masilia\Contracts\IbexaAi\Api\ApiError;
  *
  * Clients ignore events they do not know and frames of another version, so events can be added later.
  * Keep-alive comments carry no event: they keep the connection busy while a reasoning model thinks.
+ *
+ * @internal
  */
 final class SseEncoder
 {

@@ -8,6 +8,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  * Builds the system and user prompts for a suggestion request.
  *
  * Pure string logic: no Ibexa, no Symfony, no HTTP.
+ *
+ * @internal
  */
 final readonly class PromptBuilder
 {

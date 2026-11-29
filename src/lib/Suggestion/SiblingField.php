@@ -6,6 +6,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 
 /**
  * A field of the same content item, used as context for the model.
+ *
+ * @internal
  */
 final readonly class SiblingField
 {

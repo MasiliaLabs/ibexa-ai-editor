@@ -6,6 +6,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 
 /**
  * Text helpers for building prompts from editor content.
+ *
+ * @internal
  */
 final class PromptText
 {
