@@ -6,12 +6,12 @@ namespace Masilia\Bundle\IbexaAiEditor\Controller;
 
 use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute;
-use Masilia\Contracts\IbexaAi\Http\CsrfProtectedController;
-use Masilia\IbexaAiEditor\Ibexa\ContentContextReader;
 use Masilia\Contracts\IbexaAi\Api\ApiError;
+use Masilia\Contracts\IbexaAi\Http\CsrfProtectedController;
+use Masilia\Contracts\IbexaAi\Image\ImageGenerator;
+use Masilia\IbexaAiEditor\Ibexa\ContentContextReader;
 use Masilia\IbexaAiEditor\Suggestion\ImagePrompt;
 use Masilia\IbexaAiEditor\Suggestion\SiblingField;
-use Masilia\Contracts\IbexaAi\Image\ImageGenerator;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,7 +27,7 @@ use Throwable;
  */
 final class ImageController extends Controller implements CsrfProtectedController
 {
-    private const GENERIC_ERROR = 'The AI image generation service is currently unavailable. Please try again later or contact an administrator.';
+    private const string GENERIC_ERROR = 'The AI image generation service is currently unavailable. Please try again later or contact an administrator.';
 
     public function __construct(
         private readonly ImageGenerator $images,
@@ -42,7 +42,6 @@ final class ImageController extends Controller implements CsrfProtectedControlle
         parent::performAccessCheck();
         $this->denyAccessUnlessGranted(new Attribute('content', 'edit'));
     }
-
 
     #[Route('/api/ai/generate-image', name: 'masilia.ibexa_ai.generate_image', methods: ['POST'], options: ['expose' => true])]
     public function generate(Request $request): JsonResponse

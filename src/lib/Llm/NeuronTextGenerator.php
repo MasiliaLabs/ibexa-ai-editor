@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiEditor\Llm;
 
 use Generator;
-use Masilia\IbexaAiEditor\Llm\TextGenerator;
 use Masilia\Contracts\IbexaAi\Observability\RequestLog;
 use Masilia\Contracts\IbexaAi\Observability\RequestLogger;
 use NeuronAI\Chat\Messages\AssistantMessage;
@@ -13,6 +12,7 @@ use NeuronAI\Chat\Messages\Stream\Chunks\TextChunk;
 use NeuronAI\Chat\Messages\UserMessage;
 use NeuronAI\Providers\AIProviderInterface;
 use NeuronAI\Providers\ProviderResponse;
+use ReflectionClass;
 use Throwable;
 
 /**
@@ -106,7 +106,7 @@ final readonly class NeuronTextGenerator implements TextGenerator
             siteaccess: $this->siteaccess,
             success: false,
             latencyMs: $this->elapsedMs($start),
-            errorCode: (new \ReflectionClass($e))->getShortName(),
+            errorCode: (new ReflectionClass($e))->getShortName(),
         ));
     }
 

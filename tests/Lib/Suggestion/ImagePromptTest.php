@@ -46,11 +46,11 @@ final class ImagePromptTest extends TestCase
 
     public function testMarkupIsStrippedAndTheBriefStaysShort(): void
     {
-        $long = '<p>' . str_repeat('A long paragraph about hydrogen. ', 80) . '</p>';
+        $long = '<p>'.str_repeat('A long paragraph about hydrogen. ', 80).'</p>';
         $brief = ImagePrompt::build('', 'Article', 'T', [
             new SiblingField('Description', $long),
-            new SiblingField('Intro', $long . 'x'),
-            new SiblingField('Summary', $long . 'y'),
+            new SiblingField('Intro', $long.'x'),
+            new SiblingField('Summary', $long.'y'),
         ]);
 
         self::assertStringNotContainsString('<p>', $brief);

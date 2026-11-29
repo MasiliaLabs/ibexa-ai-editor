@@ -13,6 +13,7 @@ use NeuronAI\Chat\Messages\AssistantMessage;
 use NeuronAI\Testing\FakeAIProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Throwable;
 
 #[CoversClass(NeuronTextGenerator::class)]
 final class NeuronTextGeneratorTest extends TestCase
@@ -64,7 +65,7 @@ final class NeuronTextGeneratorTest extends TestCase
         $message = new AssistantMessage('Secret answer text');
         $message->setUsage(new \NeuronAI\Chat\Messages\Usage(120, 45));
         $message->setStopReason('stop');
-        $logger = new \Masilia\IbexaAiEditor\Tests\Lib\Llm\CollectingRequestLogger();
+        $logger = new CollectingRequestLogger();
         $generator = new NeuronTextGenerator(new FakeAIProvider($message), $logger, 'minimax', 'MiniMax-M3', 'admin');
 
         $generator->generate('SYSTEM', 'USER');
@@ -81,13 +82,13 @@ final class NeuronTextGeneratorTest extends TestCase
 
     public function testFailureIsLoggedWithTheErrorClassAndRethrown(): void
     {
-        $logger = new \Masilia\IbexaAiEditor\Tests\Lib\Llm\CollectingRequestLogger();
+        $logger = new CollectingRequestLogger();
         $generator = new NeuronTextGenerator(new FakeAIProvider(), $logger, 'openai', 'gpt-x');
 
         try {
             $generator->generate('SYSTEM', 'USER');
             self::fail('an exhausted fake provider must throw');
-        } catch (\Throwable) {
+        } catch (Throwable) {
         }
 
         self::assertCount(1, $logger->entries);

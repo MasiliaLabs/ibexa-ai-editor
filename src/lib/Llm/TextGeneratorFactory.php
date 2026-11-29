@@ -7,7 +7,6 @@ namespace Masilia\IbexaAiEditor\Llm;
 use Masilia\Contracts\IbexaAi\Observability\RequestLogger;
 use Masilia\Contracts\IbexaAi\Provider\ChatProviders;
 use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
-use Masilia\IbexaAiEditor\Llm\TextGenerator;
 
 /**
  * Builds the text generator for the current siteaccess. One instance per request, so the

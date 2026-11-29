@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiEditor\Api;
 
 use Masilia\Contracts\IbexaAi\Api\ApiError;
+
 /**
  * Encodes the suggestion stream as named, versioned Server-Sent Events:
  *
@@ -17,11 +18,11 @@ use Masilia\Contracts\IbexaAi\Api\ApiError;
  */
 final class SseEncoder
 {
-    public const VERSION = 1;
+    public const int VERSION = 1;
 
-    public const DELTA = 'suggestion.delta';
-    public const COMPLETED = 'suggestion.completed';
-    public const ERROR = 'suggestion.error';
+    public const string DELTA = 'suggestion.delta';
+    public const string COMPLETED = 'suggestion.completed';
+    public const string ERROR = 'suggestion.error';
 
     public function delta(string $text): string
     {

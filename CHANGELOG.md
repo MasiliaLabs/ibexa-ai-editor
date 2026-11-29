@@ -5,6 +5,9 @@ All notable changes to `masilia/ibexa-ai-editor` are documented here. The format
 ## [Unreleased]
 
 ### Changed
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
+
+### Changed
 - PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency), with no baseline.
 - **Breaking:** requires `masilia/ibexa-ai` `^3.0` (it was `^2.0 || ^3.0`): the lower bound was not tested, and a `--prefer-lowest` run is now part of the CI.
 

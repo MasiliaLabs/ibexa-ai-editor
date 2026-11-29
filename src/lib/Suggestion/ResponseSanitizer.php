@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Masilia\IbexaAiEditor\Suggestion;
 
 use Masilia\IbexaAiEditor\Llm\ReasoningFilter;
+
 /**
  * Cleans a model answer before it is handed back to the editor.
  *
