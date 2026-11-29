@@ -10,6 +10,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  * Prompts alone do not stop models from adding statistics, so rewrites are
  * checked: every number in the answer must occur in the text or context it
  * was given. Single digits are ignored (list numbering, ordinal words).
+ *
+ * @internal
  */
 final class GroundingCheck
 {

@@ -6,6 +6,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 
 /**
  * Prompt rules for novaseometas: whole-block JSON output and single-meta text output.
+ *
+ * @internal
  */
 final class SeoPromptRules
 {

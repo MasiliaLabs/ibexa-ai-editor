@@ -14,6 +14,8 @@ use Masilia\IbexaAiEditor\Suggestion\SupportedField;
  * Turns a validated client payload into a {@see SuggestionRequest}, enriched
  * with what the content item says. When the content cannot be read, the
  * client's own context is used as is.
+ *
+ * @internal
  */
 final readonly class SuggestionRequestFactory
 {

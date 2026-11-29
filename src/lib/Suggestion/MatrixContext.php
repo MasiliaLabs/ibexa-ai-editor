@@ -6,6 +6,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 
 /**
  * Column schema and current size of an ezmatrix field, used to constrain the model output.
+ *
+ * @internal
  */
 final readonly class MatrixContext
 {

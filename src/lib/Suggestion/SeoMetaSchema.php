@@ -9,6 +9,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  *
  * The bundle supplies the real list from the SEO bundle configuration; the
  * fallback mirrors the conventional keys so prompts stay useful without it.
+ *
+ * @internal
  */
 final readonly class SeoMetaSchema
 {

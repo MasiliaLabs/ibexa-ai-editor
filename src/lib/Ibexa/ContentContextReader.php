@@ -19,6 +19,8 @@ use Throwable;
  *
  * Every read goes through the Repository, so the current user's permissions
  * apply: a content the editor cannot read yields null, not an error.
+ *
+ * @internal
  */
 final readonly class ContentContextReader
 {

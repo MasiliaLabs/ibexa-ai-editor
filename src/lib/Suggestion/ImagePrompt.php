@@ -10,6 +10,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  * An image model draws what it is told. A list of form fields ("Content type: …", "Name: …", every field of the item) makes it
  * draw a form, so the context is given as a subject in plain words, with a few lines of the item's own summary, and the
  * rules that keep the result an illustration of it: no text, no screenshot, no interface.
+ *
+ * @internal
  */
 final class ImagePrompt
 {

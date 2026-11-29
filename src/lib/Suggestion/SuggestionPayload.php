@@ -14,6 +14,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  *  1. a non-empty `sourceLanguage` means translation;
  *  2. a known `action` id is used as-is;
  *  3. otherwise the `prompt` is a free prompt (custom).
+ *
+ * @internal
  */
 final readonly class SuggestionPayload
 {

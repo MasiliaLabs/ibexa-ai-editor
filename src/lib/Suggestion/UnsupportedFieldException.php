@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAiEditor\Suggestion;
 
+/** @internal */
 final class UnsupportedFieldException extends InvalidSuggestionRequestException
 {
     public function __construct(

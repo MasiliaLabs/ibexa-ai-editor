@@ -6,6 +6,8 @@ namespace Masilia\IbexaAiEditor\Suggestion;
 
 /**
  * Output shape the model must produce for a field.
+ *
+ * @internal
  */
 enum FieldFormat: string
 {

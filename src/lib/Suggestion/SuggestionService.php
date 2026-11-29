@@ -11,6 +11,8 @@ use Masilia\IbexaAiEditor\Llm\TextGenerator;
 /**
  * Entry point for field suggestions: builds prompts, calls the model,
  * and cleans the answer.
+ *
+ * @internal
  */
 final readonly class SuggestionService
 {

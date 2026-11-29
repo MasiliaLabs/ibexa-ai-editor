@@ -12,6 +12,8 @@ use Masilia\IbexaAiEditor\Llm\ReasoningFilter;
  * Models often wrap output in code fences or quotes despite instructions.
  * This removes those wrappers without touching the content. JSON output is
  * validated: a non-object answer is an error, not a value to apply.
+ *
+ * @internal
  */
 final class ResponseSanitizer
 {
