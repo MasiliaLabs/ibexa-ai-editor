@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace Masilia\Bundle\IbexaAiEditor\Controller;
 
-use Locale;
 use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Core\MVC\Symfony\Security\Authorization\Attribute;
-use Masilia\Contracts\IbexaAi\Http\CsrfProtectedController;
 use Ibexa\Core\MVC\Symfony\SiteAccess\SiteAccessServiceInterface;
+use Locale;
+use Masilia\Contracts\IbexaAi\Api\ApiError;
+use Masilia\Contracts\IbexaAi\Http\CsrfProtectedController;
+use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
+use Masilia\IbexaAiEditor\Api\SseEncoder;
 use Masilia\IbexaAiEditor\Ibexa\ContentContextReader;
 use Masilia\IbexaAiEditor\Ibexa\SuggestionRequestFactory;
 use Masilia\IbexaAiEditor\Llm\TextGeneratorFactory;
-use Masilia\Contracts\IbexaAi\Api\ApiError;
-use Masilia\IbexaAiEditor\Api\SseEncoder;
-use Masilia\Contracts\IbexaAi\Provider\ProviderConfigurationException;
 use Masilia\IbexaAiEditor\Suggestion\InvalidModelOutputException;
 use Masilia\IbexaAiEditor\Suggestion\InvalidSuggestionRequestException;
 use Masilia\IbexaAiEditor\Suggestion\SuggestionPayload;
@@ -22,6 +22,7 @@ use Masilia\IbexaAiEditor\Suggestion\SuggestionService;
 use Masilia\IbexaAiEditor\Suggestion\SupportedField;
 use Masilia\IbexaAiEditor\Suggestion\UnsupportedFieldException;
 use Psr\Log\LoggerInterface;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -39,9 +40,9 @@ use Throwable;
 final class SuggestionController extends Controller implements CsrfProtectedController
 {
     /** Shown to the editor for any backend failure; the detail only goes to the log. */
-    private const GENERIC_SERVICE_ERROR = 'The AI service is currently unavailable. Please try again later or contact an administrator.';
+    private const string GENERIC_SERVICE_ERROR = 'The AI service is currently unavailable. Please try again later or contact an administrator.';
 
-    private const GENERIC_OUTPUT_ERROR = 'The AI model returned an unusable answer. Please try again.';
+    private const string GENERIC_OUTPUT_ERROR = 'The AI model returned an unusable answer. Please try again.';
 
     public function __construct(
         private readonly SiteAccessServiceInterface $siteAccess,
@@ -59,7 +60,6 @@ final class SuggestionController extends Controller implements CsrfProtectedCont
         parent::performAccessCheck();
         $this->denyAccessUnlessGranted(new Attribute('content', 'edit'));
     }
-
 
     #[Route('/api/ai/field-types', name: 'masilia.ibexa_ai.field_types', methods: ['GET'], options: ['expose' => true])]
     public function fieldTypes(): JsonResponse
@@ -151,6 +151,7 @@ final class SuggestionController extends Controller implements CsrfProtectedCont
 
     /**
      * @return array<string, mixed>
+     *
      * @throws InvalidSuggestionRequestException
      */
     /** The name of the siteaccess that answers the request: the one whose AI settings are used. */
@@ -158,7 +159,7 @@ final class SuggestionController extends Controller implements CsrfProtectedCont
     {
         $siteAccess = $this->siteAccess->getCurrent();
         if ($siteAccess === null) {
-            throw new \RuntimeException('No siteaccess matched the request.');
+            throw new RuntimeException('No siteaccess matched the request.');
         }
 
         return $siteAccess->name;

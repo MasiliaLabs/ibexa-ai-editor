@@ -18,7 +18,7 @@ use Masilia\IbexaAiEditor\Suggestion\MatrixContext;
  */
 final class FieldValueReader
 {
-    private const MAX_MATRIX_ROWS = 10;
+    private const int MAX_MATRIX_ROWS = 10;
 
     public function read(Field $field, FieldDefinition $definition): string
     {
@@ -96,7 +96,7 @@ final class FieldValueReader
             }
 
             if ($cells !== []) {
-                $blocks[] = sprintf('Row %d:', $index) . "\n" . implode("\n", $cells);
+                $blocks[] = sprintf('Row %d:', $index)."\n".implode("\n", $cells);
             }
         }
 

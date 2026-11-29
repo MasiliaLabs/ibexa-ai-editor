@@ -19,7 +19,7 @@ final readonly class SuggestionPayload
 {
     /**
      * @param list<SiblingField> $siblingFields
-     * @param list<string> $metaKeys
+     * @param list<string>       $metaKeys
      */
     private function __construct(
         public string $fieldType,
@@ -40,6 +40,7 @@ final readonly class SuggestionPayload
 
     /**
      * @param array<string, mixed> $data
+     *
      * @throws InvalidSuggestionRequestException
      */
     public static function fromArray(array $data): self
@@ -74,7 +75,7 @@ final readonly class SuggestionPayload
             subFieldKey: trim(self::string($data, 'subFieldKey')),
             metaKeys: array_values(array_filter(
                 (array) ($data['metaKeys'] ?? []),
-                static fn($key): bool => is_string($key) && $key !== '',
+                static fn ($key): bool => is_string($key) && $key !== '',
             )),
             actionId: $actionId,
         );

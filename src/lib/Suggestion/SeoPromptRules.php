@@ -9,13 +9,13 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  */
 final class SeoPromptRules
 {
-    private const RECOMMENDED_CHAR_LIMITS = [
+    private const array RECOMMENDED_CHAR_LIMITS = [
         'title' => 60,
         'description' => 160,
     ];
 
     /** @var array<string, string> exact-match hints for well-known meta keys */
-    private const KEY_HINTS = [
+    private const array KEY_HINTS = [
         'title' => 'compelling, click-worthy SEO Meta Title',
         'description' => 'concise, engaging Meta Description summarizing the content',
         'keywords' => '5-8 relevant, search-optimized keywords or keyphrases (comma-separated list)',
@@ -24,7 +24,7 @@ final class SeoPromptRules
     ];
 
     /** @var array<string, string> prefix hints for og: and twitter: sub-fields, first match wins */
-    private const KEY_HINT_PREFIXES = [
+    private const array KEY_HINT_PREFIXES = [
         'og:title' => 'Open Graph title',
         'og:description' => 'Open Graph description',
         'og:image' => 'Open Graph image URL (leave empty if not applicable)',
@@ -41,16 +41,16 @@ final class SeoPromptRules
         }
         $fields = implode(",\n", $lines);
 
-        return $base . "\n\n"
-            . "You are a professional SEO content assistant. Generate SEO metadata for this content item.\n\n"
-            . "Output MUST be a valid JSON object matching this schema:\n"
-            . "{\n{$fields}\n}\n\n"
-            . "Rules:\n"
-            . "- Output ONLY the raw JSON object.\n"
-            . "- Do NOT wrap the JSON in markdown code blocks (e.g. no ```json).\n"
-            . "- Include ONLY the keys listed in the schema above. Do not add extra keys.\n"
-            . "- If a field is not applicable to the content (e.g. og:image, twitter:image), set it to an empty string.\n"
-            . "- Tailor the values specifically to the content context provided below.";
+        return $base."\n\n"
+            ."You are a professional SEO content assistant. Generate SEO metadata for this content item.\n\n"
+            ."Output MUST be a valid JSON object matching this schema:\n"
+            ."{\n{$fields}\n}\n\n"
+            ."Rules:\n"
+            ."- Output ONLY the raw JSON object.\n"
+            ."- Do NOT wrap the JSON in markdown code blocks (e.g. no ```json).\n"
+            ."- Include ONLY the keys listed in the schema above. Do not add extra keys.\n"
+            ."- If a field is not applicable to the content (e.g. og:image, twitter:image), set it to an empty string.\n"
+            .'- Tailor the values specifically to the content context provided below.';
     }
 
     public function subField(string $base, string $subFieldKey): string
@@ -65,10 +65,10 @@ final class SeoPromptRules
             default => '- Keep the metadata concise, relevant, and search-optimized.',
         };
 
-        return $base . "\n\nRules:\n" . $rules
-            . "\n- Output ONLY the generated metadata, nothing else."
-            . "\n- Return plain text only — NO JSON, NO markdown code blocks, NO quotes around the value, NO \"value:\" or \"content:\" prefixes."
-            . "\n- No HTML tags, no line breaks.";
+        return $base."\n\nRules:\n".$rules
+            ."\n- Output ONLY the generated metadata, nothing else."
+            ."\n- Return plain text only — NO JSON, NO markdown code blocks, NO quotes around the value, NO \"value:\" or \"content:\" prefixes."
+            ."\n- No HTML tags, no line breaks.";
     }
 
     private function hint(SeoMetaField $field): string
@@ -84,7 +84,7 @@ final class SeoPromptRules
     private function recommendedLimit(string $key): ?int
     {
         foreach (self::RECOMMENDED_CHAR_LIMITS as $suffix => $limit) {
-            if ($key === $suffix || str_ends_with($key, ':' . $suffix)) {
+            if ($key === $suffix || str_ends_with($key, ':'.$suffix)) {
                 return $limit;
             }
         }

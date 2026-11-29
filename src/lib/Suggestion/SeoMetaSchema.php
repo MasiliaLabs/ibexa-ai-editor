@@ -38,7 +38,7 @@ final readonly class SeoMetaSchema
         ];
 
         return new self(array_combine(
-            array_map(static fn(SeoMetaField $f) => $f->key, $fields),
+            array_map(static fn (SeoMetaField $f) => $f->key, $fields),
             $fields,
         ));
     }
@@ -56,10 +56,10 @@ final readonly class SeoMetaSchema
             return $this;
         }
 
-        $wanted = array_map('strtolower', $keys);
+        $wanted = array_map(strtolower(...), $keys);
         $filtered = array_filter(
             $this->fields,
-            static fn(SeoMetaField $field): bool => in_array(strtolower($field->key), $wanted, true),
+            static fn (SeoMetaField $field): bool => in_array(strtolower($field->key), $wanted, true),
         );
 
         return $filtered === [] ? $this : new self($filtered);

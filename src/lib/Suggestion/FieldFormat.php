@@ -27,10 +27,10 @@ enum FieldFormat: string
         $body = match ($this) {
             self::PlainText => "- Output ONLY plain text, single line.\n- No HTML tags, no markdown formatting, no line breaks.\n- Be concise and direct.",
             self::TextBlock => "- Output ONLY plain text.\n- Line breaks are allowed for paragraphs.\n- No HTML tags, no markdown formatting.\n- Write in a clear, structured manner.",
-            self::Html => "- Output clean, semantic HTML.\n- Use ONLY these tags: " . self::HTML_ALLOWED_TAGS . ".\n- Do NOT use <h1> (reserved for page title).\n- Do NOT use <div>, classes, IDs, inline styles, or scripts.\n- Do NOT wrap output in ```html code blocks or any markdown.\n- Do NOT include <!DOCTYPE>, <html>, <head>, or <body> tags.\n- Output ONLY the inner HTML content, starting directly with content tags.",
+            self::Html => "- Output clean, semantic HTML.\n- Use ONLY these tags: ".self::HTML_ALLOWED_TAGS.".\n- Do NOT use <h1> (reserved for page title).\n- Do NOT use <div>, classes, IDs, inline styles, or scripts.\n- Do NOT wrap output in ```html code blocks or any markdown.\n- Do NOT include <!DOCTYPE>, <html>, <head>, or <body> tags.\n- Output ONLY the inner HTML content, starting directly with content tags.",
             self::Json => "- Output ONLY a valid raw JSON object.\n- Do NOT wrap the JSON in markdown code blocks.\n- No extra keys, no trailing text.",
         };
 
-        return "\n\nRules:\n" . $body . "\n- Tailor the content specifically to the context provided above.";
+        return "\n\nRules:\n".$body."\n- Tailor the content specifically to the context provided above.";
     }
 }

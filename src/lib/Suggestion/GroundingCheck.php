@@ -13,7 +13,7 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  */
 final class GroundingCheck
 {
-    private const NUMBER = '/\d+(?:[.,]\d+)*%?/';
+    private const string NUMBER = '/\d+(?:[.,]\d+)*%?/';
 
     /**
      * @return list<string> numbers in $answer that are absent from $source

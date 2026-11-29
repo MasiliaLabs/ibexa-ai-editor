@@ -14,6 +14,7 @@ use Ibexa\FieldTypeMatrix\FieldType\Value\Row;
 use Masilia\IbexaAiEditor\Ibexa\FieldValueReader;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 #[CoversClass(FieldValueReader::class)]
 final class FieldValueReaderTest extends TestCase
@@ -36,7 +37,7 @@ final class FieldValueReaderTest extends TestCase
     {
         $xml = new DOMDocument();
         $xml->loadXML('<section><para>Dune <emphasize>sand</emphasize></para></section>');
-        $value = new \stdClass();
+        $value = new stdClass();
         $value->xml = $xml;
 
         self::assertSame('Dune sand', (new FieldValueReader())->read(

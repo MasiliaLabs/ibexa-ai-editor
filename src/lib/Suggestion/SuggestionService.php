@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Masilia\IbexaAiEditor\Suggestion;
 
-use Masilia\IbexaAiEditor\Llm\ReasoningFilter;
 use Generator;
+use Masilia\IbexaAiEditor\Llm\ReasoningFilter;
 use Masilia\IbexaAiEditor\Llm\TextGenerator;
 
 /**
@@ -37,9 +37,9 @@ final readonly class SuggestionService
             $invented = GroundingCheck::ungroundedNumbers($text, $request->groundingText());
 
             if ($invented !== []) {
-                $retry = $user . sprintf(
+                $retry = $user.sprintf(
                     "\n\nYour previous answer added figures that are not in the text: %s. "
-                    . "Rewrite it using only figures that appear in the text above.",
+                    .'Rewrite it using only figures that appear in the text above.',
                     implode(', ', $invented),
                 );
                 $text = $this->sanitizer->clean($this->generator->generate($system, $retry), $format);

@@ -12,7 +12,7 @@ final readonly class SuggestionRequest
 {
     /**
      * @param list<SiblingField> $siblingFields
-     * @param list<string> $metaKeys editable SEO meta keys on the form (novaseometas only)
+     * @param list<string>       $metaKeys      editable SEO meta keys on the form (novaseometas only)
      */
     public function __construct(
         public SupportedField $field,

@@ -9,9 +9,9 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  */
 final class PromptText
 {
-    public const MAX_SIBLING_CHARS = 1000;
-    public const MAX_CURRENT_VALUE_CHARS = 4000;
-    public const MAX_ALT_TEXT_CHARS = 125;
+    public const int MAX_SIBLING_CHARS = 1000;
+    public const int MAX_CURRENT_VALUE_CHARS = 4000;
+    public const int MAX_ALT_TEXT_CHARS = 125;
 
     /**
      * Cut a string to $maxChars characters, appending "..." when truncated.
@@ -22,7 +22,7 @@ final class PromptText
             return $value;
         }
 
-        return mb_substr($value, 0, $maxChars) . '...';
+        return mb_substr($value, 0, $maxChars).'...';
     }
 
     /**

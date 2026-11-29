@@ -44,7 +44,7 @@ final class ResponseSanitizerTest extends TestCase
     #[DataProvider('quotePairs')]
     public function testMatchingQuotesAreRemovedOnlyForPlainText(string $open, string $close): void
     {
-        $raw = $open . 'quoted' . $close;
+        $raw = $open.'quoted'.$close;
 
         self::assertSame('quoted', (new ResponseSanitizer())->clean($raw, FieldFormat::PlainText));
         self::assertSame($raw, (new ResponseSanitizer())->clean($raw, FieldFormat::TextBlock));
