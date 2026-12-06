@@ -4,25 +4,19 @@ All notable changes to `masilia/ibexa-ai-editor` are documented here. The format
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
+First stable version. What a project can rely on, and what the next 1.x keep: the contracts, the configuration, the routes (imported into the admin) and the actions of the suggestion. The classes of `src/lib` and `src/bundle` are `@internal`. See [UPGRADE.md](UPGRADE.md) to move from 0.3.
+
 ### Changed
+- Requires `masilia/ibexa-admin-kit` `^1.0` (it was `^0.2`), `masilia/ibexa-ai` `^3.1` (it was `^2.0 || ^3.0`: 3.1 is the first version that works with the kit 1.0, and the lower bound is proved by a `--prefer-lowest` run in the CI) and PHP `^8.3` (it was `>=8.3`, which also allowed PHP 9). Update them together: `composer update masilia/ibexa-ai-editor masilia/ibexa-ai masilia/ibexa-admin-kit`, then rebuild the admin (`php bin/console ibexa:encore:compile`) and hard-reload the editing form. The admin scripts import the kit from its entry points; nothing changes on the page.
 - The classes of the library (`src/lib`) and of the bundle (`src/bundle`) are marked `@internal`, with the exception of the bundle class: what a project can rely on is the contracts, the configuration, the console commands, the routes and the Twig functions, as it always was. Nothing changes at run time.
-- The release workflow compares the version with the previous one (`roave/backward-compatibility-check`) and reports what it finds; it never stops a release.
-
-### Changed
-- PHPStan refuses an import of a class of another Masilia package (the rule of the layers of `masilia/ibexa-dev-tools` 0.2): a package uses another through its contracts. `masilia/ibexa-dev-tools` is `^0.2`.
-
-### Changed
-- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), and the CI checks both. No behaviour changes.
-
-### Changed
-- PHPStan runs at level 8 with the strict rules (the shared configuration of `masilia/ibexa-dev-tools`, a development dependency), with no baseline.
-- **Breaking:** requires `masilia/ibexa-ai` `^3.0` (it was `^2.0 || ^3.0`): the lower bound was not tested, and a `--prefer-lowest` run is now part of the CI.
+- The code is formatted by PHP CS Fixer and refactored by Rector with the presets of `masilia/ibexa-dev-tools` 1.0 (`@Symfony`, PHP 8.3, typed constants, attributes of Symfony), PHPStan runs at level 8 with the strict rules, with no baseline, and refuses an import of a class of another Masilia package (a package uses another through its contracts). The tools come from Packagist (no `repositories` entry is left), the shared workflows are pinned to a tag, the imports of the kit are checked, and the comparison with the previous version (`roave/backward-compatibility-check`) now stops a release that breaks the API without saying so.
 
 ### Fixed
 - The finish reason of a request is read only from an assistant message (`stopReason()` is a method of `AssistantMessage`, not of the base `Message` that the provider response declares): for any other message it is null, where it used to be an error.
 - The suggestion routes say clearly that no siteaccess matched, instead of failing on a null.
 - `SuggestionRequest` no longer checks at run time that `siblingFields` holds `SiblingField` objects: its type says so, and nothing in the package builds it any other way.
-
 ## [0.3.0] - 2026-11-26
 
 ### Changed
@@ -71,7 +65,8 @@ All notable changes to `masilia/ibexa-ai-editor` are documented here. The format
 
 First release: split from `masilia/ibexa-ai`. AI help in the content editing form: a suggestion for each field and image generation. It uses only the contracts of the OS.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/0.3.0...1.0.0
 [0.3.0]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/0.2.6...0.3.0
 [0.2.6]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/0.2.5...0.2.6
 [0.2.5]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/0.2.4...0.2.5

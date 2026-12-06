@@ -126,9 +126,12 @@ Restart the agent (or reload its skills) to pick it up. Update the copy after `c
 
 ## Compatibility
 
+The version follows [Semantic Versioning](https://semver.org/). What the 1.x keep: the contracts, the configuration, the routes and the actions of the suggestion; the classes of `src/lib` and `src/bundle` are `@internal` and may change in any version.
+
 | Package version | PHP | Ibexa |
 | --- | --- | --- |
-| `latest` | 8.3+ | 5.0 |
+| `1.x` | 8.3+ | 5.0 |
+| `0.3.x` | 8.3+ | 5.0 |
 
 ## Download
 
