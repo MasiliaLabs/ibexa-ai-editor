@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 import { AltRadiosListField, AssetsProvider, Button, Icon } from '@masilia-admin-kit/ids';
-import { iconPath } from '@masilia-admin-kit/icons';
+import { iconPath } from '@masilia-admin-kit/lib';
 import { FIELD_LABELS, offersImageGeneration } from '../actions';
 import { canGenerate, generateBlocker, isBusy } from '../state';
 import { useSuggest } from '../useSuggest';
