@@ -2,7 +2,7 @@
  * HTTP calls of the suggestion modal. Routes are defined by SuggestionController and ImageController.
  */
 
-import { csrfHeaders, route } from '@masilia-admin-kit/admin';
+import { csrfHeaders, route } from '@masilia-admin-kit/lib';
 import type { GeneratedImage, Language } from './types';
 
 /**
