@@ -7,20 +7,26 @@ on:
 
 jobs:
     php:
-        uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/php.yml@main
+        uses: MasiliaLabs/ibexa-dev-tools/.github/workflows/php.yml@1.0.3
         with:
             extensions: curl, dom, gd, intl, pdo_mysql, sodium, xsl
 
     admin:
         name: Admin scripts
         runs-on: ubuntu-latest
-        defaults:
-            run:
-                working-directory: src/bundle/Resources/public/admin
         steps:
             - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.3'
+                  coverage: none
+            # The checker of the imports of the kit (masilia/ibexa-dev-tools) is what this job needs: plugins and scripts are not run.
+            - run: composer install --no-interaction --no-progress --no-plugins --no-scripts --ignore-platform-reqs
+            - name: The imports of the kit use its entry points only
+              run: vendor/bin/masilia-check-kit-imports src
             - uses: actions/setup-node@v4
               with:
                   node-version: '24'
-            # The tests need no package: Node reads the TypeScript sources as they are.
+            # The tests need no package: Node reads the TypeScript sources as they are (what they load does not import the kit).
             - run: node --experimental-strip-types --import ./test-hooks/register.mjs --test shared/*.test.ts suggest/*.test.ts
+              working-directory: src/bundle/Resources/public/admin
