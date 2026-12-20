@@ -11,6 +11,7 @@ export const DEFAULT_SUPPORTED_FIELDS = {
     'ibexa-field-edit--ibexa_text':        'ibexa_text',
     'ibexa-field-edit--ibexa_richtext':    'ibexa_richtext',
     'ibexa-field-edit--novaseometas':      'novaseometas',
+    'ibexa-field-edit--masilia_seo_metas': 'novaseometas',
     'ibexa-field-edit--ibexa_matrix':      'ibexa_matrix',
     'ibexa-field-edit--ibexa_image':       'ibexa_image',
 };

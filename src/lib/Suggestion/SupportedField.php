@@ -8,7 +8,7 @@ namespace Masilia\IbexaAiEditor\Suggestion;
  * Field types that accept AI suggestions.
  *
  * Canonical values are the Ibexa 5 field type identifiers (checked against the
- * Ibexa 5 vendor; `novaseometas` is the Novactive SEO field type). The legacy
+ * Ibexa 5 vendor; `novaseometas` is the SEO metas field type of masilia/ibexa-seo, also known as `masilia_seo_metas`). The legacy
  * `ez*` identifiers used by masilia/ai-assistant are accepted as aliases so the
  * current admin front keeps working during the migration.
  *
@@ -29,6 +29,8 @@ enum SupportedField: string
         'ezrichtext' => 'ibexa_richtext',
         'ezimage' => 'ibexa_image',
         'ezmatrix' => 'ibexa_matrix',
+        // The SEO metas field of masilia/ibexa-seo under its new identifier: the suggestion works the same, `novaseometas` stays the key.
+        'masilia_seo_metas' => 'novaseometas',
     ];
 
     public static function fromIdentifier(string $identifier): self

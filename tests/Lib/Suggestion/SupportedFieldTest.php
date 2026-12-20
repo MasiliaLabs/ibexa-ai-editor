@@ -31,6 +31,7 @@ final class SupportedFieldTest extends TestCase
         yield 'ibexa matrix' => ['ibexa_matrix', SupportedField::Matrix];
         yield 'legacy matrix' => ['ezmatrix', SupportedField::Matrix];
         yield 'seo metas' => ['novaseometas', SupportedField::SeoMetas];
+        yield 'seo metas, new identifier' => ['masilia_seo_metas', SupportedField::SeoMetas];
     }
 
     #[DataProvider('unsupportedIdentifiers')]

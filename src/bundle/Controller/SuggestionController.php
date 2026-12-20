@@ -73,6 +73,7 @@ final class SuggestionController extends Controller implements CsrfProtectedCont
             'ibexa-field-edit--ibexa_image' => SupportedField::Image->value,
             'ibexa-field-edit--ibexa_matrix' => SupportedField::Matrix->value,
             'ibexa-field-edit--novaseometas' => SupportedField::SeoMetas->value,
+            'ibexa-field-edit--masilia_seo_metas' => SupportedField::SeoMetas->value,
         ]]);
     }
 
