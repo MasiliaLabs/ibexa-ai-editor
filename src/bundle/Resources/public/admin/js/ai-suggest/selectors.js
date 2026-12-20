@@ -26,11 +26,11 @@ export const TITLE_IDENTIFIERS = new Set(['title', 'name']);
 // Meta keys where AI generation does not make sense (URLs, images, enums).
 export const SKIP_META_KEYS = new Set(['og:image', 'twitter:image', 'canonical', 'type', 'robots']);
 
-// novaseometas DOM contract. Each meta is a `row` containing a hidden
+// novaseometas / masilia_seo_metas DOM contract (same form, two identifiers). Each meta is a `row` containing a hidden
 // `nameInput` (whose value is the meta key) and a `contentInput`
 // (the editable value).
 export const NOVASEO = {
-    container:      '.ibexa-field-edit--novaseometas',
+    container:      '.ibexa-field-edit--novaseometas, .ibexa-field-edit--masilia_seo_metas',
     row:            '.ibexa-data-source__input-wrapper',
     nameInput:      'input[type="hidden"][name$="[name]"]',
     contentInput:   '.ibexa-data-source__field--content input, .ibexa-data-source__field--content textarea',
