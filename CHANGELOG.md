@@ -4,8 +4,13 @@ All notable changes to `masilia/ibexa-ai-editor` are documented here. The format
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-20
+
 ### Added
 - The AI help works on the SEO metas field under its new identifier `masilia_seo_metas` (`masilia:seo:migrate-field-type` of masilia/ibexa-seo moves a project to it), as it does on `novaseometas`: the suggestion buttons per meta, the whole-block suggestion and the preview. The identifier resolves to the same field (`SupportedField::SeoMetas`), the endpoint `/api/ai/field-types` lists the CSS class of both, and the scripts find the field of either class (`fieldTypes.js`, and the list the endpoint gives to the detection of the sibling-field buttons).
+
+### Changed
+- The shared CI and release workflows are pinned to `ibexa-dev-tools` 1.0.7 (the check of backward compatibility runs on PHP 8.4).
 
 ## [1.0.0] - 2026-12-06
 
@@ -68,7 +73,8 @@ First stable version. What a project can rely on, and what the next 1.x keep: th
 
 First release: split from `masilia/ibexa-ai`. AI help in the content editing form: a suggestion for each field and image generation. It uses only the contracts of the OS.
 
-[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/0.3.0...1.0.0
 [0.3.0]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/0.2.6...0.3.0
 [0.2.6]: https://github.com/MasiliaLabs/ibexa-ai-editor/compare/0.2.5...0.2.6
