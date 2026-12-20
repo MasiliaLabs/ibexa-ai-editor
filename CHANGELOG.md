@@ -5,7 +5,7 @@ All notable changes to `masilia/ibexa-ai-editor` are documented here. The format
 ## [Unreleased]
 
 ### Added
-- The AI help works on the SEO metas field under its new identifier `masilia_seo_metas` (`masilia:seo:migrate-field-type` of masilia/ibexa-seo moves a project to it), as it does on `novaseometas`: the suggestion buttons per meta, the whole-block suggestion and the preview. The identifier resolves to the same field (`SupportedField::SeoMetas`), the endpoint `/api/ai/field-types` lists the CSS class of both, and the scripts read the form of either.
+- The AI help works on the SEO metas field under its new identifier `masilia_seo_metas` (`masilia:seo:migrate-field-type` of masilia/ibexa-seo moves a project to it), as it does on `novaseometas`: the suggestion buttons per meta, the whole-block suggestion and the preview. The identifier resolves to the same field (`SupportedField::SeoMetas`), the endpoint `/api/ai/field-types` lists the CSS class of both, and the scripts find the field of either class (`fieldTypes.js`, and the list the endpoint gives to the detection of the sibling-field buttons).
 
 ## [1.0.0] - 2026-12-06
 
